@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at center, #0a0e27 0%, #000000 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Solar System Container */
+        .solar-system {
+            position: relative;
+            width: 1400px;
+            height: 1400px;
+            transform: scale(0.7);
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffd700, #ffa500, #ff8c00);
+            box-shadow: 0 0 60px #ffa500, 0 0 100px #ff8c00, 0 0 150px #ff6347;
+            transform: translate(-50%, -50%);
+            animation: sunPulse 4s infinite;
+            z-index: 10;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { box-shadow: 0 0 60px #ffa500, 0 0 100px #ff8c00, 0 0 150px #ff6347; }
+            50% { box-shadow: 0 0 80px #ffa500, 0 0 120px #ff8c00, 0 0 180px #ff6347; }
+        }
+
+        /* Orbit paths */
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planet container */
+        .planet-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planets */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Mercury */
+        .mercury-orbit {
+            width: 160px;
+            height: 160px;
+        }
+
+        .mercury-container {
+            width: 160px;
+            height: 160px;
+            animation: rotate 4s linear infinite;
+        }
+
+        .mercury {
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #8c8c8c, #5c5c5c);
+            top: 0;
+            left: 50%;
+        }
+
+        /* Venus */
+        .venus-orbit {
+            width: 220px;
+            height: 220px;
+        }
+
+        .venus-container {
+            width: 220px;
+            height: 220px;
+            animation: rotate 7s linear infinite;
+        }
+
+        .venus {
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #ffd4a3, #d4a76a);
+            top: 0;
+            left: 50%;
+        }
+
+        /* Earth */
+        .earth-orbit {
+            width: 300px;
+            height: 300px;
+        }
+
+        .earth-container {
+            width: 300px;
+            height: 300px;
+            animation: rotate 10s linear infinite;
+        }
+
+        .earth {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #4a90e2, #2e5266);
+            top: 0;
+            left: 50%;
+            box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+        }
+
+        /* Moon */
+        .moon-orbit {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            top: -10px;
+            left: -10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .moon {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 2s linear infinite;
+        }
+
+        /* Mars */
+        .mars-orbit {
+            width: 380px;
+            height: 380px;
+        }
+
+        .mars-container {
+            width: 380px;
+            height: 380px;
+            animation: rotate 15s linear infinite;
+        }
+
+        .mars {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #cd5c5c, #8b0000);
+            top: 0;
+            left: 50%;
+        }
+
+        /* Mars moons */
+        .mars-moon-orbit {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            top: -9px;
+            left: -9px;
+        }
+
+        .mars-moon {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #d0d0d0;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .phobos {
+            animation: rotate 0.8s linear infinite;
+        }
+
+        .deimos {
+            animation: rotate 1.3s linear infinite;
+        }
+
+        /* Jupiter */
+        .jupiter-orbit {
+            width: 520px;
+            height: 520px;
+        }
+
+        .jupiter-container {
+            width: 520px;
+            height: 520px;
+            animation: rotate 25s linear infinite;
+        }
+
+        .jupiter {
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle at 30% 30%, #d4a373, #a0522d, #8b4513);
+            top: 0;
+            left: 50%;
+            box-shadow: 0 0 20px rgba(212, 163, 115, 0.3);
+        }
+
+        /* Jupiter moons */
+        .jupiter-moon-orbit {
+            position: absolute;
+            top: -30px;
+            left: -30px;
+        }
+
+        .jupiter-moon {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .io {
+            width: 60px;
+            height: 60px;
+            animation: rotate 1.5s linear infinite;
+        }
+
+        .europa {
+            width: 75px;
+            height: 75px;
+            animation: rotate 2s linear infinite;
+        }
+
+        .ganymede {
+            width: 90px;
+            height: 90px;
+            animation: rotate 2.5s linear infinite;
+        }
+
+        .callisto {
+            width: 105px;
+            height: 105px;
+            animation: rotate 3s linear infinite;
+        }
+
+        /* Saturn */
+        .saturn-orbit {
+            width: 680px;
+            height: 680px;
+        }
+
+        .saturn-container {
+            width: 680px;
+            height: 680px;
+            animation: rotate 35s linear infinite;
+        }
+
+        .saturn {
+            width: 38px;
+            height: 38px;
+            background: radial-gradient(circle, #ffd4a3, #daa520);
+            top: 0;
+            left: 50%;
+            position: relative;
+        }
+
+        .saturn::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 10px;
+            border: 2px solid rgba(218, 165, 32, 0.6);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(75deg);
+        }
+
+        /* Saturn moons */
+        .saturn-moon-orbit {
+            position: absolute;
+            top: -25px;
+            left: -25px;
+        }
+
+        .saturn-moon {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #e8e8e8;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .titan {
+            width: 70px;
+            height: 70px;
+            animation: rotate 3s linear infinite;
+        }
+
+        .rhea {
+            width: 80px;
+            height: 80px;
+            animation: rotate 3.5s linear infinite;
+        }
+
+        .iapetus {
+            width: 90px;
+            height: 90px;
+            animation: rotate 4s linear infinite;
+        }
+
+        /* Uranus */
+        .uranus-orbit {
+            width: 820px;
+            height: 820px;
+        }
+
+        .uranus-container {
+            width: 820px;
+            height: 820px;
+            animation: rotate 45s linear infinite;
+        }
+
+        .uranus {
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, #4fd1c5, #2c7a7b);
+            top: 0;
+            left: 50%;
+        }
+
+        /* Uranus moons */
+        .uranus-moon-orbit {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+        }
+
+        .uranus-moon {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #d0d0d0;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .titania {
+            width: 60px;
+            height: 60px;
+            animation: rotate 4s linear infinite;
+        }
+
+        .oberon {
+            width: 70px;
+            height: 70px;
+            animation: rotate 4.5s linear infinite;
+        }
+
+        /* Neptune */
+        .neptune-orbit {
+            width: 940px;
+            height: 940px;
+        }
+
+        .neptune-container {
+            width: 940px;
+            height: 940px;
+            animation: rotate 55s linear infinite;
+        }
+
+        .neptune {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #4169e1, #000080);
+            top: 0;
+            left: 50%;
+        }
+
+        /* Neptune moon */
+        .triton-orbit {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            top: -8px;
+            left: -8px;
+        }
+
+        .triton {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 2s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Info panel */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            max-width: 250px;
+        }
+
+        .info-panel h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .info-panel p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+
+        .legend {
+            margin-top: 15px;
+            font-size: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .legend-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .paused {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+        <h1>Solar System</h1>
+        <p>An interactive 2D animation of our solar system featuring all planets and their major moons.</p>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: radial-gradient(circle, #ffd700, #ffa500);"></div>
+                <span>Sun</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: radial-gradient(circle, #4a90e2, #2e5266);"></div>
+                <span>Earth</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: radial-gradient(circle, #cd5c5c, #8b0000);"></div>
+                <span>Mars</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: radial-gradient(circle, #d4a373, #8b4513);"></div>
+                <span>Jupiter</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solar System -->
+    <div class="solar-system" id="solarSystem">
+        <!-- Sun -->
+        <div class="sun"></div>
+
+        <!-- Mercury -->
+        <div class="orbit mercury-orbit"></div>
+        <div class="planet-container mercury-container">
+            <div class="planet mercury"></div>
+        </div>
+
+        <!-- Venus -->
+        <div class="orbit venus-orbit"></div>
+        <div class="planet-container venus-container">
+            <div class="planet venus"></div>
+        </div>
+
+        <!-- Earth -->
+        <div class="orbit earth-orbit"></div>
+        <div class="planet-container earth-container">
+            <div class="planet earth">
+                <div class="moon-orbit">
+                    <div class="moon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mars -->
+        <div class="orbit mars-orbit"></div>
+        <div class="planet-container mars-container">
+            <div class="planet mars">
+                <div class="mars-moon-orbit">
+                    <div class="mars-moon phobos"></div>
+                </div>
+                <div class="mars-moon-orbit" style="width: 40px; height: 40px; top: -14px; left: -14px;">
+                    <div class="mars-moon deimos"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jupiter -->
+        <div class="orbit jupiter-orbit"></div>
+        <div class="planet-container jupiter-container">
+            <div class="planet jupiter">
+                <div class="jupiter-moon-orbit io">
+                    <div class="jupiter-moon"></div>
+                </div>
+                <div class="jupiter-moon-orbit europa">
+                    <div class="jupiter-moon"></div>
+                </div>
+                <div class="jupiter-moon-orbit ganymede">
+                    <div class="jupiter-moon"></div>
+                </div>
+                <div class="jupiter-moon-orbit callisto">
+                    <div class="jupiter-moon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saturn -->
+        <div class="orbit saturn-orbit"></div>
+        <div class="planet-container saturn-container">
+            <div class="planet saturn">
+                <div class="saturn-moon-orbit titan">
+                    <div class="saturn-moon"></div>
+                </div>
+                <div class="saturn-moon-orbit rhea">
+                    <div class="saturn-moon"></div>
+                </div>
+                <div class="saturn-moon-orbit iapetus">
+                    <div class="saturn-moon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uranus -->
+        <div class="orbit uranus-orbit"></div>
+        <div class="planet-container uranus-container">
+            <div class="planet uranus">
+                <div class="uranus-moon-orbit titania">
+                    <div class="uranus-moon"></div>
+                </div>
+                <div class="uranus-moon-orbit oberon">
+                    <div class="uranus-moon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neptune -->
+        <div class="orbit neptune-orbit"></div>
+        <div class="planet-container neptune-container">
+            <div class="planet neptune">
+                <div class="triton-orbit">
+                    <div class="triton"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" onclick="toggleAnimation()">Pause/Play</button>
+        <button class="control-btn" onclick="changeSpeed()">Speed x2</button>
+        <button class="control-btn" onclick="resetView()">Reset View</button>
+    </div>
+
+    <script>
+        // Generate random stars
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 200;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Toggle animation
+        let isPaused = false;
+        function toggleAnimation() {
+            const solarSystem = document.getElementById('solarSystem');
+            const allAnimated = solarSystem.querySelectorAll('*');
+            
+            isPaused = !isPaused;
+            allAnimated.forEach(element => {
+                if (element.style.animation || element.style.animationName) {
+                    element.classList.toggle('paused');
+                }
+            });
+        }
+
+        // Change animation speed
+        let speedMultiplier = 1;
+        function changeSpeed() {
+            speedMultiplier = speedMultiplier === 1 ? 2 : speedMultiplier === 2 ? 0.5 : 1;
+            const allAnimated = document.querySelectorAll('.planet-container, .moon, .mars-moon, .jupiter-moon, .saturn-moon, .uranus-moon, .triton');
+            
+            allAnimated.forEach(element => {
+                const currentDuration = parseFloat(window.getComputedStyle(element).animationDuration);
+                element.style.animationDuration = (currentDuration / speedMultiplier) + 's';
+            });
+            
+            event.target.textContent = `Speed x${speedMultiplier}`;
+        }
+
+        // Reset view
+        function resetView() {
+            const solarSystem = document.getElementById('solarSystem');
+            solarSystem.style.transform = 'scale(0.7)';
+            speedMultiplier = 1;
+            isPaused = false;
+            
+            const allAnimated = document.querySelectorAll('*');
+            allAnimated.forEach(element => {
+                element.classList.remove('paused');
+                if (element.style.animationDuration) {
+                    element.style.animationDuration = '';
+                }
+            });
+            
+            document.querySelector('.control-btn:nth-child(2)').textContent = 'Speed x2';
+        }
+
+        // Zoom with mouse wheel
+        let scale = 0.7;
+        document.addEventListener('wheel', function(e) {
+            if (e.ctrlKey) {
+                e.preventDefault();
+                scale += e.deltaY * -0.001;
+                scale = Math.min(Math.max(0.3, scale), 1.5);
+                document.getElementById('solarSystem').style.transform = `scale(${scale})`;
+            }
+        });
+
+        // Initialize
+        generateStars();
+
+        // Add hover effects for planets
+        document.querySelectorAll('.planet').forEach(planet => {
+            planet.addEventListener('mouseenter', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                this.style.transition = 'transform 0.3s';
+            });
+            
+            planet.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        });
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(e) {
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleAnimation();
+            } else if (e.key === 'r' || e.key === 'R') {
+                resetView();
+            } else if (e.key === '+' || e.key === '=') {
+                scale = Math.min(scale + 0.1, 1.5);
+                document.getElementById('solarSystem').style.transform = `scale(${scale})`;
+            } else if (e.key === '-' || e.key === '_') {
+                scale = Math.max(scale - 0.1, 0.3);
+                document.getElementById('solarSystem').style.transform = `scale(${scale})`;
+            }
+        });
+
+        // Add planet labels on hover
+        const planetNames = {
+            'mercury': 'Mercury',
+            'venus': 'Venus',
+            'earth': 'Earth',
+            'mars': 'Mars',
+            'jupiter': 'Jupiter',
+            'saturn': 'Saturn',
+            'uranus': 'Uranus',
+            'neptune': 'Neptune'
+        };
+
+        document.querySelectorAll('.planet').forEach(planet => {
+            const planetClass = planet.className.split(' ')[1];
+            if (planetNames[planetClass]) {
+                planet.title = planetNames[planetClass];
+            }
+        });
+    </script>
+</body>
+</html>
